@@ -1,36 +1,49 @@
 # Ensemble Learning for Dota 2
 
-A match outcome prediction model for Dota 2 using a stacking ensemble that combines deep neural networks and gradient boosting.
+## Overview
 
-The project explores feature engineering, neural network architecture optimization, and ensemble learning to predict match outcomes from player- and team-level gameplay statistics.
+Dota 2 match outcome prediction using a heterogeneous stacking ensemble
+combining deep neural networks, gradient boosting and logistic regression.
+
+The project incorporates domain-specific feature engineering, gameplay
+statistics, team composition modelling and Bayesian hyperparameter
+optimization.
 
 ## Methodology
 
-- **Feature Engineering:** Constructed gameplay features capturing lane dominance, gold efficiency, kill/death/assist ratios, and aggregated team statistics.
-- **Feature Analysis:** Examined player positioning and gameplay characteristics associated with match outcomes.
-- **Neural Network Optimization:** Applied Bayesian hyperparameter optimization using Keras Tuner to explore network depth, hidden-layer dimensions, dropout rates, and learning rates.
-- **Gradient Boosting:** Implemented a LightGBM classifier to capture nonlinear relationships and feature interactions.
-- **Ensemble Learning:** Combined predictions from the neural network and LightGBM using a logistic regression meta-model.
+- **Feature Engineering:** Constructed features capturing lane dominance,
+  resource efficiency, player positioning and relative team statistics.
+- **Team Composition Modelling:** Estimated team strength using logistic
+  regression over hero selections.
+- **Neural Network Optimization:** Applied Bayesian optimization to network
+  depth, hidden-layer dimensions, dropout rates and learning rates.
+- **Gradient Boosting:** Implemented LightGBM to capture nonlinear
+  relationships and feature interactions.
+- **Ensemble Learning:** Combined model-generated probabilities through
+  a logistic regression meta-model.
 
 ## Model Architecture
 
-The stacking ensemble consists of three components:
-
 | Component | Implementation |
 |---|---|
-| Neural Network | Deep feedforward network with Dense layers, Batch Normalization, ReLU activation, and Dropout |
-| Gradient Boosting | LightGBM classifier |
+| Neural Network | Deep feedforward network with batch normalization, ReLU and dropout |
+| Gradient Boosting | LightGBM |
 | Meta-Model | Logistic Regression |
-| Ensemble Strategy | Stacking of model-generated probabilities |
+| Ensemble Strategy | Probability-based stacking |
 
-The neural network and LightGBM independently estimate the probability of a Radiant victory. Their predictions are then combined as inputs to the logistic regression meta-model, which produces the ensemble's final probability estimate.
+The neural network and LightGBM independently estimate the probability
+of a Radiant victory. Their predictions serve as inputs to the logistic
+regression meta-model.
 
-## Evaluation
+## Model Evaluation
 
-Model performance is assessed using classification accuracy and ROC AUC, with particular emphasis on the ability to distinguish between Radiant and Dire victories.
+Model performance is assessed using classification accuracy and ROC AUC.
 
-The notebook documents hyperparameter tuning, individual model evaluation, ensemble construction, and prediction generation.
+The notebook preserves the original model development workflow.
+The recorded validation results are preliminary, as the stacking and
+feature estimation procedures require independent validation to establish
+generalization performance.
 
-## Notebook
+## Model Development
 
-[Model Development](model_development.ipynb)
+- [Jupyter Notebook](artifact/model_development.ipynb)
